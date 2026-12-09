@@ -14,6 +14,14 @@ Turn an AI take selection (`takeplan.json`) and local transcripts (WhisperX or R
 
 ## Requirements
 
+> **Easiest way: let your AI install everything.** Open Claude Code, Antigravity, or another AI coding tool in your project folder and paste:
+>
+> ```text
+> Check if Python 3.12, FFmpeg, and WhisperX are installed on this computer. Install whatever is missing for me, following the README of ai-rough-cut, and then test that all three work.
+> ```
+>
+> If it asks for your computer password, type it yourself in the terminal. The manual steps are below.
+
 - **Python 3.9 or newer** (standard library only — zero `pip` packages)
 - **FFmpeg + `ffprobe`** on your `PATH` ([ffmpeg.org](https://ffmpeg.org) · macOS: `brew install ffmpeg` · Windows: `winget install -e --id Gyan.FFmpeg.Shared`, then open a new terminal)
   - *Note:* if you run with `--no-tight-cut`, only `ffprobe` is used.
@@ -66,7 +74,7 @@ py -3.12 -m venv "$HOME\whisperx-venv"
 - No Hugging Face account or token is needed unless you add `--diarize` for speaker labels.
 - On a CPU it takes a while: about 12 minutes for 31 minutes of 4K footage on an Apple Silicon Mac (Apple Silicon always runs on the CPU).
 - An NVIDIA GPU is much faster, but needs a GPU build of PyTorch (a plain `pip install whisperx` on Windows is CPU-only); follow the GPU steps in the [WhisperX README](https://github.com/m-bain/whisperX), then use `--device cuda`.
-- You can also ask your AI coding tool (Claude Code, Antigravity, …) to install WhisperX for you; it will run the same commands.
+- You can also let your AI coding tool install Python, FFmpeg, and WhisperX for you (see the prompt under [Requirements](#requirements)).
 - Tested with WhisperX 3.8.6 on Python 3.12 (macOS, Apple Silicon). The Windows commands follow the standard Python `venv` and PowerShell layout and are not yet live-tested.
 
 ---

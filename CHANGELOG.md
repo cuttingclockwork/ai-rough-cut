@@ -2,6 +2,11 @@
 
 All notable changes to `ai-rough-cut` are documented in this file.
 
+## Unreleased
+
+### Documentation
+- README: a copy-paste prompt that lets your AI coding tool install Python, FFmpeg, and WhisperX for you.
+
 ## 1.0.0 — 2026-12-09
 
 ### Added
