@@ -1,0 +1,35 @@
+{
+  "version": "v1",
+  "takes": [
+    {
+      "line": 1,
+      "block": "Hook",
+      "clip": "C0001",
+      "start": "01:00:02:00",
+      "end": "01:00:07:12",
+      "text": "I let Claude Code and Gemini build my rough cut from raw camera clips.",
+      "reason": "Clean delivery, direct eye contact, natural pacing."
+    },
+    {
+      "line": 2,
+      "block": "Hook",
+      "clip": "C0001",
+      "start": "01:00:07:18",
+      "end": "01:00:12:04",
+      "text": "Nothing gets thrown away, and every cut stays editable in your NLE.",
+      "reason": "Continuous follow-through from line 1."
+    }
+  ],
+  "doubts": [
+    {
+      "line": 1,
+      "alternative": {
+        "clip": "C0002",
+        "start": "01:00:04:05",
+        "end": "01:00:09:00"
+      },
+      "reason": "Slightly faster phrasing; compare delivery."
+    }
+  ],
+  "missing": []
+}
