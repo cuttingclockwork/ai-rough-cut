@@ -35,7 +35,7 @@ Turn an AI take selection (`takeplan.json`) and local transcripts (WhisperX or R
 1. Go to the [latest release](https://github.com/cuttingclockwork/ai-rough-cut/releases/latest) and download **`ai-rough-cut-1.0.1.zip`**.
 2. Double-click to unzip it — you get one ready-to-use **`Project Folder`** with four items:
    - `footage/` — drop your raw talking-head video clips in here
-   - `script.txt` — paste your spoken script in here
+   - `script.txt` — optional: paste your spoken script in here (or leave as-is if you spoke off the cuff)
    - `PROMPT.txt` — copy-paste prompt that works in both **Claude Code** and **Google Antigravity**
    - `ai-rough-cut/` — the script itself (no need to open it)
 3. Drag **`Project Folder`** into **Claude Code** or **Antigravity**, paste the text from `PROMPT.txt`, and press Enter.

@@ -5,7 +5,7 @@ All notable changes to `ai-rough-cut` are documented in this file.
 ## 1.0.1 — 2026-12-12
 
 ### Changed
-- Release ZIP (`ai-rough-cut-1.0.1.zip`) now unzips into one ready-to-use `Project Folder/` with `footage/`, `script.txt`, `PROMPT.txt`, and a clean `ai-rough-cut/` folder (no `tests/` or developer docs cluttering the download).
+- Release ZIP (`ai-rough-cut-1.0.1.zip`) now unzips into one ready-to-use `Project Folder/` with `footage/`, an optional `script.txt`, `PROMPT.txt`, and a clean `ai-rough-cut/` folder (no `tests/` or developer docs cluttering the download).
 - README: added Quick Start for dragging `Project Folder` into Claude Code or Google Antigravity, plus a copy-paste prompt that lets your AI coding tool install Python, FFmpeg, and WhisperX for you.
 
 ## 1.0.0 — 2026-12-09
