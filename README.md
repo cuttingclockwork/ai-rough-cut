@@ -1,5 +1,7 @@
 # AI Rough Cut (`ai-rough-cut`)
 
+**Video:** [watch the Claude Code vs Gemini walkthrough on YouTube](https://youtu.be/0fp4hPkxK1g)
+
 Turn an AI take selection (`takeplan.json`) and local transcripts (WhisperX or Resolve) into a fully editable `.otio` and `.fcpxml` rough-cut timeline — **without any NLE plugin, API lock-in, or `pip install`**.
 
 - **Left side of the timeline:** your tightly cut rough cut on `V1`/`A1`, trimmed directly on the audio waveform using a loudness-normalized pause norm, with **blue** block markers and **red** check/doubt markers.
