@@ -1,0 +1,8 @@
+Here is my project folder with raw talking-head clips in footage/, an optional script in script.txt (use it if filled in; if empty or placeholder text, work directly from the transcripts), and the ai-rough-cut folder (read its README first).
+1. Check that Python 3.12, FFmpeg, and WhisperX are installed, and install whatever is missing by following the ai-rough-cut README.
+2. Transcribe all clips in footage/ locally using WhisperX (save word-level JSON into transcripts/).
+3. Group repeated takes of each line or beat from transcripts/ (matching script.txt if provided, or directly from the transcripts if no script was given).
+   - If you support native video and audio (like Gemini in Antigravity, or GPT-6.3 Astra in Codex CLI): use FFmpeg to export small 360p MP4 previews with audio for the candidate takes in a temporary folder inside this project, then watch and listen to them to pick the best take per line based on eye contact, energy, and delivery. Do not open the original 4K files directly; they are too large for both tools.
+   - If you cannot process native video/audio (like Claude Code): pick the cleanest take per line from the transcripts.
+   Save your picks and close runner-ups ("doubts") in takeplan.json, then delete the temp previews.
+4. Run ai-rough-cut/ai_rough_cut.py on takeplan.json against the original files in footage/ to build my editable .otio and .fcpxml rough cut in a new output/ folder (create that folder first).

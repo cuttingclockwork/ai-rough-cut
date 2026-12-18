@@ -104,3 +104,11 @@
   - **K1:** Re-ran `ai_rough_cut.py` on v4/v5 against `videos/03-ai-taken/montage/p1/takeplan-v2.json` + all 9 Sony 4K clips (8 Dec 2026): exact frame-for-frame match (`7 takes -> 10 edit clips, 35.0 s / 876 f, 8 edit markers / 7 checks, 7 line groups / 55 alts / 126 other usable / 83 unusable, 0 notes`, `V1=281`, `A1=281`, `18` timeline markers, `271` clip markers, ASWF `opentimelineio` 0.18.1 OK); §2 and §3.2 updated.
   - **K2:** Tightened R5 path assertions in `tests/test_export_cli.py` subcases `(c)` (`str(stale)`), `(d)` (`str(root / ".ai-rough-cut-")`), and `(e)` (`str(root / ".ai-rough-cut-")`).
   - **K3:** Updated `rough_cut_lib/tight_cut.py:114-116` comment to state accurately that a neighbor word genuinely longer than `1 s` may be flagged on the safe side (`kept — listen`).
+
+## Release 1.0.2 (18 December 2026, documentation only)
+
+- Changes: `README.md`, `CHANGELOG.md`, version number, and `starter/` (`PROMPT.txt`, `script.txt`). No change to how the script works.
+- Checks: 34/34 tests passed; `ruff check .` clean.
+- Review by Antigravity, round 1 (7.5/10): all three points processed. Codex CLI setup steps added, required ChatGPT plans corrected, Astra test and untested prompt route added to the README. The API key route was left out because it has not been tested.
+- Review by Antigravity, round 2 (9/10, no blocking points): all three points processed (official installers that also update, terminal steps that work with default settings, folder trust prompt).
+- Review by Antigravity, round 3 (9.5/10): the one remaining point (open a new terminal window after installing) was processed with the reviewer's replacement text.

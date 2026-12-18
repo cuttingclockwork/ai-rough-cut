@@ -2,6 +2,16 @@
 
 All notable changes to `ai-rough-cut` are documented in this file.
 
+## 1.0.2 — 2026-12-18
+
+### Changed
+- README and `PROMPT.txt`: added ChatGPT (GPT-6.3 Astra in Codex CLI) next to Claude Code and Google Antigravity, including the 512 MiB file limit. No changes to how the script works.
+- `PROMPT.txt` and `script.txt` from the starter `Project Folder` now live in the repo under `starter/`.
+
+### Tested
+- GPT-6.3 Astra in Codex CLI 0.177.4 (macOS) watched and listened to 8 full-length 360p copies (74 minutes) and wrote a takeplan for 58 script lines; `ai_rough_cut.py` built the timeline from it (58 takes, 96 edit clips), opened in DaVinci Resolve Studio 21.2.1.
+- Not yet tested: the starter `PROMPT.txt` from start to finish in Codex CLI.
+
 ## 1.0.1 — 2026-12-12
 
 ### Changed

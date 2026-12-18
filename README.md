@@ -16,7 +16,7 @@ Turn an AI take selection (`takeplan.json`) and local transcripts (WhisperX or R
 
 ## Requirements
 
-> **Easiest way: let your AI install everything.** Open Claude Code, Antigravity, or another AI coding tool in your project folder and paste:
+> **Easiest way: let your AI install everything.** Open Claude Code, Antigravity, Codex CLI (ChatGPT), or another AI coding tool in your project folder and paste:
 >
 > ```text
 > Check if Python 3.12, FFmpeg, and WhisperX are installed on this computer. Install whatever is missing for me, following the README of ai-rough-cut, and then test that all three work.
@@ -34,13 +34,29 @@ Turn an AI take selection (`takeplan.json`) and local transcripts (WhisperX or R
 
 ## Installation
 
-1. Go to the [latest release](https://github.com/cuttingclockwork/ai-rough-cut/releases/latest) and download **`ai-rough-cut-1.0.1.zip`**.
+1. Go to the [latest release](https://github.com/cuttingclockwork/ai-rough-cut/releases/latest) and download **`ai-rough-cut-1.0.2.zip`**.
 2. Double-click to unzip it — you get one ready-to-use **`Project Folder`** with four items:
    - `footage/` — drop your raw talking-head video clips in here
    - `script.txt` — optional: paste your spoken script in here (or leave as-is if you spoke off the cuff)
-   - `PROMPT.txt` — copy-paste prompt that works in both **Claude Code** and **Google Antigravity**
+   - `PROMPT.txt` — copy-paste prompt for **Claude Code**, **Google Antigravity**, and **Codex CLI** (ChatGPT)
    - `ai-rough-cut/` — the script itself (no need to open it)
-3. Drag **`Project Folder`** into **Claude Code** or **Antigravity**, paste the text from `PROMPT.txt`, and press Enter.
+3. Open **`Project Folder`** in your AI tool, paste the text from `PROMPT.txt`, and press Enter:
+   - **Claude Code** or **Antigravity:** drag the folder into the app.
+   - **ChatGPT (via [Codex CLI](https://github.com/openai/codex)):** ChatGPT in the browser can't run local tools on your folder, so use OpenAI's Codex CLI, version 0.177.1 or newer (check with `codex --version`).
+     1. Install it once (run the same command again to update). macOS or Linux (**Terminal**): `curl -fsSL https://chatgpt.com/codex/install.sh | sh`. Windows (**PowerShell**): `powershell -ExecutionPolicy ByPass -c "irm https://chatgpt.com/codex/install.ps1 | iex"`. Both come from OpenAI and need no Homebrew or Node.js; the [Codex docs](https://developers.openai.com/codex) list other options.
+     2. Open a **new** terminal window inside **`Project Folder`** (close the one from step 1, so `codex` is found). macOS: open a new **Terminal** window (`⌘N`), type `cd ` (with a space), drag **`Project Folder`** into the window, and press Enter. Windows: open **`Project Folder`** in File Explorer, click the address bar, type `powershell`, and press Enter.
+     3. Run `codex -m gpt-6.3-astra`, sign in with your ChatGPT account, confirm that you trust the folder when asked, and paste `PROMPT.txt`. If `gpt-6.3-astra` isn't listed under `/model`, your account may not have access yet.
+     4. By default, Codex CLI asks before it installs tools or goes online. Read each request, and approve the ones for Python, FFmpeg, WhisperX, and the WhisperX model download.
+
+### Which AI tool can do what
+
+| Tool | How it picks takes | Good to know |
+|---|---|---|
+| **Google Antigravity** (Gemini) | Watches and listens to small 360p previews | Sends those previews to Google |
+| **ChatGPT** (GPT-6.3 Astra in Codex CLI) | Watches and listens to small 360p previews | Needs ChatGPT Plus or higher (not Free or Go); rejects files over 512 MiB, so it can't open raw 4K clips; sends the previews to OpenAI |
+| **Claude Code** | Reads the transcripts only | This workflow gives it no picture or sound, so check eye contact and energy yourself |
+
+*ChatGPT status:* take picking was tested with GPT-6.3 Astra in Codex CLI 0.177.4 on full-length 360p copies of 74 minutes of footage, and this script built the timeline from its takeplan. The starter `PROMPT.txt` has not been run from start to finish in Codex CLI yet.
 
 *(Manual CLI check if you prefer running the script yourself: `python3 ai-rough-cut/ai_rough_cut.py --version` and `ffmpeg -version`.)*
 
@@ -87,7 +103,7 @@ py -3.12 -m venv "$HOME\whisperx-venv"
 
 ### 1. Prepare a takeplan
 
-Create a JSON file (or have Claude Code / Gemini generate one from your transcripts and review) following [`examples/takeplan-example.json`](examples/takeplan-example.json):
+Create a JSON file (or have Claude Code, Gemini, or ChatGPT generate one from your transcripts and review) following [`examples/takeplan-example.json`](examples/takeplan-example.json):
 
 ```json
 {
@@ -186,7 +202,7 @@ This writes three files to `./output`:
 - **Multi-track audio (`--audio-stream`):** selects the audio stream for FFmpeg waveform measurement and sets Resolve multi-track channel mapping (`Resolve_OTIO.Channels`) in `.otio`. Premiere Pro `.otio` and `.fcpxml` ignore `--audio-stream` and always reference stream 1.
 - **Markers in FCPXML:** DaVinci Resolve ignores markers inside `.fcpxml` on import — use `.otio` for Resolve and Premiere Pro. FCPXML output is validated as well-formed XML, not yet live-tested in Final Cut Pro.
 - **Mixed framerates:** Clips whose framerate does not divide evenly into the timeline framerate (for example 30 fps footage on a 25 fps timeline) may shift cut points by up to 1 frame; the report warns whenever this occurs.
-- **Workflow prerequisites:** This script itself requires zero installation beyond Python and FFmpeg, but creating transcripts (WhisperX) and selecting takes with AI (Claude Code + Gemini in Google Antigravity, or your own workflow) happens beforehand. Sending footage to cloud AI models sends video and audio to that provider — only use recordings you are allowed to share.
+- **Workflow prerequisites:** This script itself requires zero installation beyond Python and FFmpeg, but creating transcripts (WhisperX) and selecting takes with AI (Claude Code, Gemini in Google Antigravity, GPT-6.3 Astra in Codex CLI, or your own workflow) happens beforehand. Sending footage to cloud AI models sends video and audio to that provider — only use recordings you are allowed to share.
 
 ---
 
@@ -199,7 +215,8 @@ This writes three files to `./output`:
   - Official ASWF `opentimelineio` 0.18.1 schema validation.
   - Real 4K 25 fps Sony footage (9 recordings, ~31 min raw → 10 tightly cut edit clips + 7 grouped line sections with 55 alternatives + 126 other usable + 83 unusable; 0 notes) and real 50 fps 2-stream OBS footage imported live into **DaVinci Resolve Studio 21.2.1** (0 offline clips, 281/281 linked V1/A1 clips, 18/18 timeline span markers, 271/271 clip markers, multi-stream channel mapping `[1,2]` vs `[3,4]` verified).
   - Real 4K 25 fps Sony footage imported live into **Adobe Premiere Pro 26.5.2** (macOS): `3840 × 2160` at `25,00p` automatically via `PremierePro_OTIO` metadata, 281/281 `V1` and 281/281 `A1` clips online, 18/18 timeline span markers with exact frame positions, durations, colors, and notes; clip-level markers and Resolve `Link Group ID` linking are ignored by Premiere 26.5.2.
-  - **Not yet live-tested:** DaVinci Resolve Free (same OTIO importer as Studio, not independently verified on this build), Final Cut Pro, and Windows.
+  - A takeplan for 58 script lines, made by GPT-6.3 Astra in Codex CLI 0.177.4 from 8 full-length 360p copies (74 minutes): 58 takes → 96 edit clips, imported live into **DaVinci Resolve Studio 21.2.1**.
+  - **Not yet live-tested:** the starter `PROMPT.txt` from start to finish in Codex CLI, DaVinci Resolve Free (same OTIO importer as Studio, not independently verified on this build), Final Cut Pro, and Windows.
 - **License:** Provided under the [Cutting Clockwork Free Use License 1.0](LICENSE) — provided "as is", without warranty.
 
 ---
